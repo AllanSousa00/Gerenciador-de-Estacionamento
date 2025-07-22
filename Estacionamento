@@ -1,0 +1,95 @@
+import java.util.Scanner;
+import java.util.ArrayList;
+
+public class Estacionamento {
+
+    static class Pcarro {
+        String placa;
+
+        Pcarro(String p) {
+            placa = p;
+        }
+
+        public String toString() {
+            return "Placa: " + placa;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);  // Scanner 1
+        ArrayList<Pcarro> lcarro = new ArrayList<>();
+        int máximo = 5;
+        int op = 0;
+
+        System.out.println("Estacionamento");
+
+        // Funções 
+        while (op != 4) {
+        System.out.println();  
+        System.out.println("1 - Add carro");  
+        System.out.println("2 - tirar carro");  
+        System.out.println("3 - mostrar carros");  
+        System.out.println("4 - Sair");  
+        System.out.print("Escolha: ");  
+
+        String linha = sc.nextLine();
+        if (linha.equals("1")) {
+            op = 1;
+        } else if (linha.equals("2")) {
+            op = 2;
+        } else if (linha.equals("3")) {
+            op = 3;
+        } else if (linha.equals("4")) {
+            op = 4;
+        } else {
+            op = 0;
+        }
+
+        // DESISTO
+        if (op == 1) {
+        if (lcarro.size() >= máximo) {  
+            System.out.println("lotado");  
+        } else {
+            System.out.print("placa: ");  
+            String pl = sc.nextLine();  
+            Pcarro novo = new Pcarro(pl); 
+            lcarro.add(novo);  
+            System.out.println("salvo");  
+        }
+        } 
+        // Melhor deixar ele no estacionamento mesmo
+        else if (op == 2) {
+        System.out.print("placa para apagar: ");  
+        String pl = sc.nextLine();  
+        boolean achou = false;  
+
+        for (int i = 0; i < lcarro.size(); i++) {
+        if (lcarro.get(i).placa.equals(pl)) {  
+            lcarro.remove(i);  
+            achou = true;  
+            break;  
+        }
+        }
+
+        if (achou == true) {
+        System.out.println("retirado");
+        } else {
+        System.out.println("Nada"); 
+        }
+
+        } 
+        else if (op == 3) {
+        System.out.println("Carros:");  
+        for (Pcarro p : lcarro) {
+        System.out.println(p);  
+        }
+        } 
+        else if (op == 4) {
+        System.out.println("obg");  
+        } else {
+        System.out.println("?");  
+        }
+
+        }
+    }
+}
